@@ -1,0 +1,184 @@
+﻿@model StudentManagementSystem.Models.Admin
+@{
+    ViewBag.Title = "Admin Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Admin Registration</h3>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("Register", "Admin", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Name, new { @class = "control-label" })
+                                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", @placeholder = "Enter full name" })
+                                    @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Username, new { @class = "control-label" })
+                                    @Html.TextBoxFor(m => m.Username, new { @class = "form-control", @placeholder = "Enter username" })
+                                    @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Email, new { @class = "control-label" })
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @type = "email", @placeholder = "Enter email address" })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                        </div>
+                        
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Password, new { @class = "control-label" })
+                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "Enter password (min 8 characters)" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+
+                        </div>
+                        
+                        <div class="form-group text-center">
+                            <input type="submit" value="Register" class="btn btn-success btn-block" />
+                        </div>
+                    }
+                    
+                    <div class="text-center">
+                        <p>Already have an admin account? @Html.ActionLink("Login here", "Login", "Admin")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                 <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            var form = document.getElementById('registrationForm');
+           
+            var passwordInput = document.getElementById('passwordInput');
+           
+            var submitBtn = document.getElementById('submitBtn');
+
+            // Validation state
+            var validationState = {
+             
+                password: false,
+               
+            };
+
+            // Display message function
+            function showMessage(elementId, message, type) {
+                var element = document.getElementById(elementId);
+                element.textContent = message;
+                element.className = 'validation-message show ' + type;
+            }
+
+            // Hide message function
+            function hideMessage(elementId) {
+                var element = document.getElementById(elementId);
+                element.className = 'validation-message';
+            }
+
+           
+
+            // Password validation
+            passwordInput.addEventListener('input', function() {
+                var value = this.value;
+                var count = document.getElementById('passwordCount');
+                count.textContent = value.length + ' characters';
+                count.className = value.length >= 8 ? 'character-count success-count' : 'character-count';
+
+                // Password requirements
+                var hasMinLength = value.length >= 8;
+                var hasUpper = /[A-Z]/.test(value);
+                var hasLower = /[a-z]/.test(value);
+                var hasNumber = /\d/.test(value);
+                var hasSpecial = /[!@@#$%^&*(),.?":{}|<>]/.test(value);
+
+                // Update requirement indicators
+                document.getElementById('passwordLength').className = hasMinLength ? 'valid' : '';
+                document.getElementById('passwordUpper').className = hasUpper ? 'valid' : '';
+                document.getElementById('passwordLower').className = hasLower ? 'valid' : '';
+                document.getElementById('passwordNumber').className = hasNumber ? 'valid' : '';
+                document.getElementById('passwordSpecial').className = hasSpecial ? 'valid' : '';
+
+                if (value.length === 0) {
+                    hideMessage('passwordMessage');
+                    this.classList.remove('error', 'success');
+                    validationState.password = false;
+                } else if (!hasMinLength) {
+                    showMessage('passwordMessage', 'Password must be at least 8 characters (' + (8 - value.length) + ' more needed)', 'error-msg');
+                    this.classList.add('error');
+                    this.classList.remove('success');
+                    validationState.password = false;
+                } else if (!hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+                    showMessage('passwordMessage', 'Password must meet all requirements above', 'error-msg');
+                    this.classList.add('error');
+                    this.classList.remove('success');
+                    validationState.password = false;
+                } else {
+                    showMessage('passwordMessage', 'Password is strong and meets all requirements', 'success-msg');
+                    this.classList.remove('error');
+                    this.classList.add('success');
+                    validationState.password = true;
+                }
+
+                // Revalidate confirm password when password changes
+                if (confirmPasswordInput.value) {
+                    var event = document.createEvent('Event');
+                    event.initEvent('input', true, true);
+                    confirmPasswordInput.dispatchEvent(event);
+                }
+            });
+
+
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                // Trigger validation on all fields
+                var mobileEvent = document.createEvent('Event');
+                mobileEvent.initEvent('input', true, true);
+                mobileInput.dispatchEvent(mobileEvent);
+
+                var passwordEvent = document.createEvent('Event');
+                passwordEvent.initEvent('input', true, true);
+                passwordInput.dispatchEvent(passwordEvent);
+
+                var confirmEvent = document.createEvent('Event');
+                confirmEvent.initEvent('input', true, true);
+                confirmPasswordInput.dispatchEvent(confirmEvent);
+
+                // Check if mobile and password validations pass
+              
+
+                if (!validationState.password) {
+                    e.preventDefault();
+                    alert('Please enter a password that meets all requirements (minimum 8 characters with uppercase, lowercase, number, and special character).');
+                    passwordInput.focus();
+                    return false;
+                }
+
+              
+                // All validations passed
+                return true;
+            });
+
+            // Prevent form submission on Enter key if validations fail
+            form.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.keyCode === 13) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            });
+        });
+    </script>
+

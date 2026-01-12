@@ -1,0 +1,86 @@
+﻿@model StudentManagementSystem.ViewModels.LoginViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background-color: #45a049;
+            }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        .success {
+            color: green;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Student Login</h2>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="success">@TempData["Success"]</div>
+        }
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="All" class="error"></div>
+
+            <div class="form-group">
+                <label asp-for="Username">Username:</label>
+                <input asp-for="Username" />
+                <span asp-validation-for="Username" class="error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Password:</label>
+                <input asp-for="Password" type="password" />
+                <span asp-validation-for="Password" class="error"></span>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+            <a asp-action="Register">Don't have an account? Register here</a>
+        </form>
+    </div>
+</body>
+</html>
